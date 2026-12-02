@@ -1,0 +1,58 @@
+\section{High rational heights}\label{far}
+In the high shells with \(b\le.46\), Kumchev's prime sum bound \cite[Theorem 2]{Kumchev2006} gives
+\[
+ |S|\ll N^{o(1)}(N^{11/20}D^{1/2}+ND^{-1/2}).
+\]
+For a segment \([Y,2Y)\) with \(Y\ge N^{3/4}\), use the original center and take the theorem's level parameter \(2\max(q,qY|\xi|)\le Y\) with \(k=1\). The radius is strictly inside \(2\max(q,qY|\xi|)/(qY)\). The second term is bounded using \(\max(q,qY|\xi|)\ge (Y/N)B\). For log weights, decompose any upper prefix into segments with the prefix as the top endpoint, bound the part below \(N^{3/4}\) trivially, and apply partial summation and prefix subtraction. By \eqref{highmeasure}, the squared mass on \(E\) in these shells has exponent at most \(\max(1+b,.1+3b)-\gamma\le1.48-\gamma<1\).
+
+\subsection{The weak fourth moment}
+Write \(T_{Z,w}(\alpha)=\sum_n\Lambda(n)w(n/Z)\e{n\alpha}\), with a fixed Gevrey weight supported in a compact positive interval, as in \cite{LiLiuFourth2026}. Use the same arcs as before with scale \(Z\). For any fixed \(\beta_0>4/9\), any \(\delta>0\), and \(Z^{\beta_0}\ll R\le\sqrt Z\),
+\begin{equation}\label{weakfourth}
+ \int_{\minor_Z(R)} |T_{Z,w}(\alpha)|^4d\alpha
+ \ll_{w,\beta_0,\delta} Z^{3+\delta}/R .
+\end{equation}
+We give the extraction from \cite{LiLiuFourth2026}, since its strong fourth moment is stated under \(Q_\Theta\). In selected Dirichlet cells let \(q\asymp Q\), \(\max(1,Z|\xi|)\asymp T\), with \(QT\gg Z^{\beta_0}\), \(Q^2T\ll Z\), \(QT\le\sqrt Z\). Dyadic lower endpoints can be used to retain the last inequality. We show a shell bound \(Z^{3+\delta}/(QT)\). Positive integrals may be enlarged to whole shell windows once for each reduced center. The nonunit contribution is \(O_w(\log^{O(1)} Z)\) per point. If the expansion starts with primes, prime powers have pointwise size \(O(Z^{1/2}\log^{O(1)}Z)\) and fourth moment \(O(Z^2\log^{O(1)} Z)\).
+
+\paragraph{Principal contribution.}
+The principal character contributes the complete \(\zeta\)-polynomial at \(\xi\) with coefficient \(\mu(q)/\varphi(q)\), up to terms based at primes dividing \(q\). The sum over the layer of denominators and unit numerators of the fourth powers of these coefficients is \(O(Q^{-2+o(1)})\). With \(\beta=\log_Z(QT)\), the range \(T<Z^{.01}\) is bounded trivially by \(Z^{3-2\beta+.03+o(1)}\). At \(T\ge Z^{.01}\), the smooth explicit formula suppresses the pole and zeros with height outside \(C_w T\) to arbitrary power accuracy by nonstationary integration. For the remaining finite zero sum, use \cite[Lemma 4.2 and the estimates preceding (24)--(25)]{LiLiuFourth2026}. On a real strip with upper endpoint \(v\) and \(R_v\) zeros, the two squared bounds in that proof are a uniform \(Z^{2v}T^{-1}R_v^2\) bound and an integrated \(Z^{2v-1}R_v\log^{O(1)} Z\) bound. They follow from the oscillatory Mellin kernel of size \(O(T^{-1/2})\), scaled \(z^{-i\nu}\) oscillation in \(Z|\xi|/T=z\), and the square kernel \(O((1+|\nu-\nu'|)^{-2})\). Their product, with the coefficient weights, is \(Z^{4v-1+o(1)}Q^{-2}T^{-1}R_v^3\).
+
+Zeros below real part \(1/2\) have total count \(T\log^{O(1)} Z\), giving \(\ll Z^{2+o(1)}\). Split the others into strips of width \(1/\log Z\). Using \cite[(1.2), with conductor cutoff 1]{Koukoulopoulos2015} with exponent \(5/2\) bounds the strip contribution by
+\[
+ Z^{4v-1+o(1)}Q^{-2}T^{13/2-15v/2}.
+\]
+For \(v\le13/15\), the constraint \(QT\le\sqrt Z\) gives exponent at most \(9/4+v/4\le37/15\). For \(v\ge13/15\), substitute \(T=Z^\beta/Q\), with nonpositive \(Q\) exponent. The exponent as a function of \(v\) has slope \(4-15\beta/2\ge 1/4\). Allowing \(v=1\) gives \(3-\beta\). All density estimates used here are unconditional.
+
+\paragraph{Nonprincipal contribution.}
+We use the character--time moment, box selection and Mellin reconstruction of \cite[\S\S5--7, (60)--(63)]{LiLiuFourth2026}, retaining the original moduli and induced Gauss weights. For clarity, the finite exponent step needed in that argument is given here. After the fivefold Heath-Brown identity and merges in their Lemma 7.1, the factor lengths have exponents \(a_i\) with sum \(1\) and \(a_i+a_j\ge\beta/2\) at the limit. There are at most eight factors. Short divisor-type factors can be squared within the hybrid mean-value length. Unmerged long factors carry smooth \(1\) or \(\log n\) coefficients, to which the nonprincipal \(L\)-function fourth mean applies. There is no principal pole. Let \(Z^{u_i}\) be the lower thresholds for the actual factors on one common set, \(x_i=a_i-u_i\), \(Z^r\) the number of its separated character--time samples and \(Z^e\) their difference energy, where the energy counts equal character products and time sums within a bounded discrepancy. At the limit \(x_i\ge0,\ r\le\beta,\ 2r\le e\le3r\). The fourth moments give
+\(y_i=a_i-2x_i\le(\beta-r)/2\). The subset mean-square and two-term energy bounds of \cite[(61)]{LiLiuFourth2026} give
+\[
+ a_A\ge\beta\ \Longrightarrow\ x_A\ge r/2,\qquad
+ e\le\max(r+4x_A,\beta-2a_A+2r+4x_A)
+\]
+for each subset \(A\), with subscript \(A\) denoting summation over it.
+
+Put \(z_0=3r-e\), \(D_x=\sum x_i\), \(H_e=2(1-D_x)+e-r=2-\omega\) and \(L_0=(e-r)/4\). Then \(D_x=r+(\omega-z_0)/2\), and \(x_A<L_0\) implies \(y_A\le(\beta-r+z_0)/2\). These inequalities give \(H_e\le2\) in all cases.
+\begin{itemize}
+\item For \(k\le4\), the \(k\) fourth-moment inequalities yield \(H_e\le1+k\beta/2+(2-k/2)r\le1+2\beta\le2\).
+\item For \(k=5,6\) split into groups of sizes \(2+3\) or \(3+3\). The group of greater length exponent has exponent at least \(1/2\), so its deficit is at least \(r/2\). If the other has deficit \(<L_0\), sum its bound on \(y_A\) and at most three individual bounds to get \(1-2D_x\le2(\beta-r)+z_0/2\). Thus \(\omega\ge1-2\beta+z_0/2\). Otherwise \(D_x\ge L_0+r/2\), so \(\omega\ge z_0/2\).
+\item For \(k=7\) every four-factor product has length exponent at least \(\beta\), by pairing. If a triple reaches \(L_0\), use its complement as above. Otherwise average the short-deficit inequality over triples, giving \(6(1-2D_x)\le7(\beta-r+z_0)\). The seven individual bounds give \(3r+2z_0\le7\beta-2+2\omega\). Eliminating \(r\) gives \(\omega\ge1-2\beta+z_0/4\).
+\item For \(k=8\), both parts of a \(4+4\) split reach \(\beta\) and hence \(D_x\ge r\).
+\end{itemize}
+This is the first conclusion of \cite[Lemma 9.1]{LiLiuFourth2026}, including \(\beta=1/2\).
+
+To apply it to the complete polynomial, fix the complete value level \(V_0\) at the original modulus and conductor. The Mellin integral in Lemma 7.1 selects one factorization and a common shift for its factors at each original sample. Proposition 7.4 and Lemma 7.3 group the samples by factorization and factor lower thresholds, then color the shifted samples into separated injective classes. Each class uses its own \(R\) and energy. Here the Mellin shift, coloring, multiplicity and enlarged difference tolerance cost \(Z^{O(\epsilon_1)}\), with \(\epsilon_1>0\) chosen arbitrarily small. The finitely many subset tests and all bounded exponent records are robust under these perturbations. Otherwise a violating sequence, with perturbations tending to zero and with a fixed number of factors, would have a limit violating the closed inequalities just proved. The thresholds are within fixed powers because the complete level is truncated below \(Z^{-C}\), the product is at least \(V_0 Z^{-o(1)}\), and each individual factor is polynomially bounded. Hence at each complete level \(V_0^2\mathcal E/R\ll_\delta Z^{2+\delta}\), with \(\delta\) arbitrarily small.
+
+Lemma 7.6 of \cite{LiLiuFourth2026} gives \(Z^{2+\delta}\) for the original weighted square mass at this level. The weights are \(f/\varphi(q)\) for primitive conductor \(f\); summing dyadic inductions gives \(\ll f/\varphi(f)\), as required in the hybrid large sieve. The length--height term uses \(Q^2T+Z\ll Z\) before a permitted small height enlargement. Proposition 7.7 uses exactly this mass and the same complete-level energy ratio. Its integrated factor is \(1/(ZQT)\): the four oscillatory kernels contribute \(T^{-2}\), the additive window \(T/Z\), and numerator orthogonality the Gauss factor \(1/Q\). In the central \(T=1\) windows use rapid Mellin decay. After allowing an arbitrarily small loss for summing levels this gives \(Z^{3+\delta}/(QT)\). This uses the basic bounds of Sections 5--7 and 9 of the cited work. The improved mass from zero-strip exclusion, the conditional principal strong bound, and the final theorems under \(Q_\Theta\) play no role. Summing logarithmically many layers proves \eqref{weakfourth}.
+
+\subsection{Transfer to a sharp prime sum}
+For \(b>.46\) discard \(n\le W\) by Parseval and split the remaining interval into \(O(\ell)\) portions \(I\subset[Y,2Y]\). Replace each indicator \(1_I\) by its convolution on the integers with \(k=\lceil\ell\rceil\) copies of a centered probability kernel uniform over \(m\asymp N/\ell^M\) consecutive integers, with \(M>J+6\). The squared error is \(O(km\ell^2)\) per interval, hence \(o(N)\) in total by Cauchy--Schwarz over the intervals. Prime powers also cost \(o(N)\) on the circle by Parseval. Take \(Z=4Y\) and a fixed Gevrey plateau equal to \(1\) on a neighborhood of \([1/4,1/2]\), containing the enlarged support. The smoothed interval sum is \(T_{Z,w}*(D_I K_m^k)\) on the circle, where \(D_I\) is the Fourier polynomial of \(1_I\) and \(K_m\) that of the probability kernel. We have \(\|D_I\|_1\ll\ell\) and \(|K_m(\vartheta)|\ll\min(1,1/(m\|\vartheta\|))\), with the upper bound \(1\) everywhere. The part \(\|\vartheta\|>\ell^{M+2}/N\) is negligible to arbitrary power.
+
+For \(|\vartheta|\le\ell^{M+2}/N\) and original \(\alpha\) in the shell, suppose \(\alpha-\vartheta\in\M_Z(D/\ell^C)\) with reduced center \(a'/q'\). If it differs from the original center, the integer determinant, taken modulo the circle, gives
+\[
+ 1\le qq'\|a/q-a'/q'\|
+ \ll q'/\sqrt N+qq'\ell^{M+2}/N+qD/(Z\ell^C)=o(1)
+\]
+for \(C>M+J+10\). If the centers coincide, \(q=q'\le D/\ell^C\) and \(qN|\xi|\ll D(\ell^{J-C}+\ell^{M+2-C})\), contradicting \(B\asymp D\). All the small shifts are therefore in \(\minor_Z(D/\ell^C)\). Reselect the Dirichlet center on scale \(Z\), retaining \(QT\le\sqrt Z\) on that scale. As \(b>.46\), the lower cutoff admits \(\beta_0=.455\) in \eqref{weakfourth}. The translated exceptional shell still has measure \eqref{highmeasure}. Cauchy--Schwarz and \eqref{weakfourth} give squared mass \(\ll N^{1+(b+\Delta-\gamma)/2}\) there, with the small power and logarithmic losses allocated inside \(\Delta\). Minkowski gives the same estimate with logarithmic losses for the outside convolution and combination of intervals. The exponent is at most \(1-\Delta/2\) before those logarithmic factors. All endpoint errors are charged on the union. This completes
+\begin{equation}\label{exceptionmass}
+ \int_{E\cap\minor(P_{\mathrm{old}})} |S|^2=o(N).
+\end{equation}

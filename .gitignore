@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.lake/
+*.olean
+*.ilean
+/preprints/*.aux
+/preprints/*.bbl
+/preprints/*.blg
+/preprints/*.log
+/preprints/*.out
+/preprints/*.synctex.gz

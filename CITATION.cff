@@ -1,0 +1,22 @@
+{
+  "cff-version": "1.2.0",
+  "title": "AI-Assisted Research on the Linnik–Goldbach Problem",
+  "message": "Cite ZG Chen for this release. ChatGPT is credited for AI research assistance in the manuscript byline and AI disclosure.",
+  "type": "software",
+  "version": "1.0-draft",
+  "authors": [
+    {
+      "given-names": "ZG",
+      "family-names": "Chen"
+    }
+  ],
+  "abstract": "English draft manuscript, analytic proof notes, and finite reproducibility artifacts for a stage result on six powers of two. The complete analytic proof awaits independent review.",
+  "keywords": [
+    "Linnik–Goldbach problem",
+    "analytic number theory",
+    "exact certificates",
+    "AI-assisted research"
+  ],
+  "repository-code": "https://github.com/czguna/AI-Assisted-Linnik-Goldbach",
+  "date-released": "2026-12-02"
+}

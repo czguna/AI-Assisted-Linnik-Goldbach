@@ -1,0 +1,13 @@
+Copyright 2026 ZG Chen
+
+Original manuscript, prose, documentation and research notes are under
+Creative Commons Attribution 4.0 International (CC BY 4.0).
+See LICENSES/CC-BY-4.0.txt.
+
+Original software in certificates/, formalization/ and reproducibility/,
+including the Python and Lean source and accompanying configuration, is
+under Apache License 2.0. See LICENSES/Apache-2.0.txt.
+Prose in those directories remains under CC BY 4.0.
+
+These licenses apply to the original contributions in this repository.
+Cited works and dependencies retain their respective rights and terms.

@@ -1,0 +1,38 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks,pdfauthor={ZG Chen, with ChatGPT (AI research assistance)},pdftitle={A Short-Shift Refinement of the Linnik--Goldbach Problem with Six Powers of Two}]{hyperref}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\e}[1]{\mathrm e(#1)}
+\newcommand{\T}{\mathbb T}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\minor}{\mathfrak m}
+\newcommand{\SSer}{\mathfrak S}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\asymeta}{\eta_{\!*}}
+\title{A Short-Shift Refinement of the Linnik--Goldbach Problem with Six Powers of Two}
+\author{ZG Chen \\ \large with ChatGPT (AI research assistance)}
+\date{Research draft v1.0-draft \quad 2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\rho=0.440505\). We give an argument that, for each fixed
+\(\varepsilon>\log 2/(2\rho)\), every sufficiently large even integer is a sum of two primes and six positive powers of two whose total is at most \(N^\varepsilon\).
+The proof combines a dyadic large-deviation bound with short-interval estimates at low rational heights and a weak fourth moment on the remaining far arcs. A reflection estimate uses the first three representation functions and an exact finite certificate. This research draft is circulated for independent review.
+\end{abstract}
+
+\input{sections/setup.tex}
+\input{sections/windows.tex}
+\input{sections/far-arcs.tex}
+\input{sections/reflection.tex}
+\input{sections/certification.tex}
+
+\bibliographystyle{plain}
+{\small\bibliography{references}}
+\end{document}

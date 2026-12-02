@@ -1,0 +1,77 @@
+\section{Statement and reduction}
+Li and Liu prove that six powers of two suffice in the Linnik--Goldbach problem \cite{LiLiuSix2026}, following the unconditional bound of seven of Johnston and Trudgian \cite{JohnstonTrudgian2026}. In the six-power result the powers may be taken with exponents up to \(\lfloor\log_2 N-\sqrt{\log_2 N}\rfloor\). We impose a fixed power bound on the total shift.
+
+\begin{theorem}\label{theorem}
+Put \(\asymeta=\log(2)/(2\cdot0.440505)=0.786764259838078239\ldots\). For every fixed real \(\varepsilon>\asymeta\), there is \(N_0(\varepsilon)\) such that each even \(N\ge N_0(\varepsilon)\) has a representation
+\[
+ N=p_1+p_2+\sum_{j=1}^6 2^{\nu_j},\qquad
+ p_1,p_2\text{ prime},\quad \nu_j\ge 1,\quad \sum_{j=1}^6 2^{\nu_j}\le N^\varepsilon .
+\]
+The primes and the exponents may repeat.
+\end{theorem}
+
+Write \(\e{x}=e^{2\pi i x}\) and use probability measure on \(\T=\mathbb R/\mathbb Z\). Fix \(\eta\in(\asymeta,\min(\varepsilon,0.8))\), \(L=\lfloor\log_2(N^\eta/6)\rfloor\), \(X=2^L\), and
+\[
+ z(\alpha)=L^{-1}\sum_{j=1}^{L}\e{2^j\alpha},\qquad
+ S(\alpha)=\sum_{N^{1-\kappa}<p\le N}(\log p)\e{p\alpha}.
+\]
+The positive constant \(\kappa\) is fixed sufficiently small when selecting the major arcs. For \(P\ge 1\), let \(\M(P)\) be the union of the closed arcs \(|\alpha-a/q|\le P/(qN)\) on the circle, for reduced \(a/q\) with \(q\le P\), and let \(\minor(P)=\T\setminus\M(P)\). The initial cut point \(P_{\mathrm{old}}\) lies in \([N^{p_*},N^{4/9-10^{-7}}]\), where \(p_*=4/9-2\cdot10^{-7}\).
+
+Choose \(U>\log 2\) rational with \(2\eta\rho>U\), put
+\[
+ \Delta=\min\!\left\{\tfrac14(\eta\rho/U-1/2),\tfrac14(5/6-\eta),10^{-3}\right\},
+ \qquad \gamma=1/2+2\Delta .
+\]
+Thus \(\gamma<\rho\eta/\log2\) and \(\eta<5/6-\Delta\). One can take \(U\) from the upper bounds obtained by summing \(2\operatorname{arctanh}(1/3)\) and bounding the remaining terms by a geometric series. All constants may depend on these fixed parameters.
+
+\subsection{The exceptional set}
+Let \(\lambda=.86077\), \(R=\lambda^2/2\), and \(x+iy=z\). The good set \(K\) in the closed unit disc is defined by
+\[
+ x\le \frac{R+\sqrt{R^2+4R}}2,\qquad (1+R-x)|z|^2\le R,\qquad
+ s x+t|y|\le c+\rho-.435954
+\]
+for each row of the following table. Put \(E=\{\alpha:z(\alpha)\notin K\}\).
+\[
+\begin{array}{r|rrr}
+ &s&t&c\\\hline
+1&1.039&.034&.84118\\
+2&1.031&.136&.83708\\
+3&1.143&.564&.96146\\
+4&1.65&8.297&4.15093\\
+5&0&7.84&3.6814\\
+6&-.492&7.504&3.48989\\
+7&-.932&7.079&3.27957\\
+8&-2.328&5.137&2.50072
+\end{array}
+\]
+The disc \(|z|\le1/5\) lies in \(K\). For example the radial inequality follows from \((1+R+1/5)/25<R\), and the linear ones from \((|s|+|t|)/5<c+\rho-.435954\).
+
+\begin{lemma}\label{grid}
+The set \(E\) is covered by \(O(XN^{-\gamma})\) dyadic intervals of length \(1/X\).
+For a family of reduced arcs \(q\asymp Q\) with radius \(O(D/(QN))\) and \(QD\ll N\), its intersection with \(E\) has measure
+\[
+ \ll N^{-\gamma}\left(\frac{QD}{N}+\frac{XD}{QN}\right).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(w(t)=s\cos(2\pi t)+t_1\sin(2\pi t)\), the two preimages under doubling have opposite values of \(w\). Hence the product of \(e^{w}/\cosh w\) along \(L\) consecutive iterates has integral \(1\). The mean of \(w^2\) is, up to \(O((s^2+t_1^2)/L)\),
+\[
+ V=\tfrac12((1+x)s^2+2ys t_1+(1-x)t_1^2).
+\]
+Concavity of \(v\mapsto\log\cosh\sqrt v\), whose derivative is bounded by \(1/2\), gives a bounded exponential moment for \(L(sx+t_1y-\log\cosh\sqrt V)\). This is the radial-entropy argument of \cite[\S5]{LiLiuSix2026}. To see the threshold, set \(U_0=|z|^2\) and \(a_0=\operatorname{arctanh}\lambda'\), where \(\lambda'<\lambda\) is fixed with entropy \(I(\lambda')=\lambda'a_0-\log\cosh a_0>\rho\). The existence of such a rational \(\lambda'\) is checked by the certificate. For \(0<U_0<1\) choose
+\[
+ (s,t_1)=\frac{\sqrt2\,a_0(x-U_0,y)}{\sqrt{U_0(1-x)(1-U_0)}}.
+\]
+Then \(V=a_0^2\), and the linear term is \(a_0\sqrt{2U_0(1-x)/(1-U_0)}\). On the radial bad set this square root is at least \(\lambda\), by the defining inequalities. Indeed violation of the first radial bound implies \((1+R-x)x^2\ge R\) for \(x\le1\). At \(z=1\) use \((s,t_1)=(a_0,0)\). At \(|z|=1\), \(x<1\), use positive multiples of \((x-1,y)\), for which \(V=0\). By compactness, finitely many such tests suffice with rate strictly greater than \(\rho\).
+
+For each directional test, apply the positive transfer operator \(f\mapsto\tfrac12\sum_{2y=x}e^{w(y)}f(y)\) with \(w(y)=s\cos(2\pi y)+t\sin(2\pi y)\). On the 8192 half-open dyadic cells the two inverse branches lie in fixed cells. The exact certificate majorizes the weights on each cell and verifies a positive vector \(v\) with \(Mv\le e^{c-.435954}v\). Iteration and Markov's inequality give \(O(e^{-\rho L})\) for the directional tail. Conjugation gives the sign of \(y\) opposite to that tested. These bounds still hold on intervals meeting the bad set. The derivative bound \(\|z'\|_\infty\ll X/L\) relaxes a directional threshold by \(O(1/L)\) and the radial tests have a fixed interior margin. Consequently the number of cells is \(O(Xe^{-\rho L})=O(XN^{-\gamma})\).
+
+Reduced centers are separated by at least \(1/(4Q^2)\) for \(Q\le q<2Q\). Centers meeting one cell lie in a circular interval of length \(O(X^{-1}+D/(QN))\). The count is \(O(1+Q^2/X+QD/N)\). Multiply by the number of cells and by the window length. Circular wrap-around can be split into two ordinary intervals.
+\end{proof}
+
+For each \(\alpha\) select measurably one Dirichlet approximation \(a/q+\xi\) with \(q\le\lfloor\sqrt N\rfloor\), \(q|\xi|\le(\lfloor\sqrt N\rfloor+1)^{-1}\). Put \(B=\max(q,qN|\xi|)\), and decompose into \(O((\log N)^2)\) dyadic shells \(q\asymp Q,B\asymp D\) with \(u=\log_N Q,b=\log_N D\). On \(\minor(P_{\mathrm{old}})\) one has \(P_{\mathrm{old}}<B\le\sqrt N\). In the high shells \(u+b\ge5/6-\Delta\), Lemma~\ref{grid} gives
+\begin{equation}\label{highmeasure}
+ |E\cap\text{shell}|\ll N^{2b-1-\gamma}
+\end{equation}
+since \(Q\ll D\) and \(X\ll QD\). Sections~\ref{windows} and~\ref{far} give \(o(N)\) for the integral of \(|S|^2\) over \(E\cap\minor(P_{\mathrm{old}})\). Section~\ref{reflection} shows that this estimate gives Theorem~\ref{theorem}.

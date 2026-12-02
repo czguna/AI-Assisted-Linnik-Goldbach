@@ -1,0 +1,8 @@
+{
+  "tag_name": "v1.0-draft",
+  "target_commitish": "main",
+  "name": "Linnik–Goldbach short-shift research v1.0-draft",
+  "draft": false,
+  "prerelease": true,
+  "body": "The English research manuscript gives an argument that, for each fixed\nepsilon greater than log(2)/(2 x 0.440505), every sufficiently large even\ninteger has a representation by two primes and six positive powers of two\nwhose total shift is at most N^epsilon.\n\n**Byline:** ZG Chen, with ChatGPT (AI research assistance).\n\nThe complete analytic argument awaits independent review. The exact Python\ncertificates and the twelve Lean propositions verify the finite statements\nlisted in the result ledger. The epsilon = 0.75 and arbitrary positive\nexponent problems remain open.\n\nThe assets include the manuscript PDF and a ZIP with the LaTeX source,\nproof notes, certificates and version locks. Original prose is licensed\nunder CC BY 4.0 and original code under Apache-2.0."
+}

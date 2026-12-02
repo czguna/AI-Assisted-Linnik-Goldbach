@@ -1,0 +1,94 @@
+\section{Reflection and the energy budget}\label{reflection}
+Write \(r_i(n)\) for the ordered representations of \(n\) by a prime in \(S\) and \(i\) of the chosen powers, with weight \(\log p\). With \(a_0=.2905\), \(b_0=.09\), let
+\[
+ R_3(n)=r_3(n)/L^3,\quad
+ f(n)=R_3(n)-a_0r_2(n)/L^2-b_0r_1(n)/L,\quad g(n)=\max(f(n),0).
+\]
+Put \(E_f=N^{-1}\sum f^2\), \(E_3=N^{-1}\sum R_3^2\). The sums range over all integers. Parseval gives these energies as integrals of \(N^{-1}|S|^2\) against \(|z|^2|z^2-a_0z-b_0|^2\) and \(|z|^6\), respectively. Both \(g\) and \(R_3\) are supported on the support of \(r_3\). In the absence of a representation as in Theorem~\ref{theorem}, this support and its reflection \(n\mapsto N-n\) are disjoint in the odd integers \(0<n<N\). By the prime number theorem and \(X=o(N)\), \(\sum_{0<n<N}R_3(n)=(1+o(1))N\). The support there has size at most \(N/4+O(1)\). Cauchy--Schwarz thus gives \(E_3\ge4+o(1)\).
+
+\subsection{An amplified lower bound for the signed weight}
+For fixed odd \(q\), write \(\pi_q\) for the uniform probability on its units and \(u_q\) for the distribution of the full orbit \(2^j\bmod q\). Define
+\[
+ C_q(r)=q[\pi_q*(u_q^{*3}-a_0u_q^{*2}-b_0u_q)](r).
+\]
+By the prime number theorem in fixed progressions, \(C_q\) is the limiting mean of \(f/2\) on the odd integers in the class \(r\bmod q\). Indeed the odd class has density \(1/(2q)\), and the \(O(X)\) upper endpoint displacement costs \(o(N)\). The finite cycle frequencies have error \(O_q(1/L)\). These profiles are compatible under reduction. A lift of \(C_d\) for \(d\mid q\) is therefore the orthogonal projection onto frequencies with reduced denominator dividing \(d\). The difference profile \(C_d^*=\sum_{j\mid d}\mu(d/j)C_j\) has only reduced denominator \(d\). This is verified alternatively by summing over each fiber modulo \(d/p\), for prime \(p\mid d\).
+
+Take \(q_0=42315\), \(\mathcal D=\{17e:e\mid105\}\cup\{73,511\}\). These ten reduced denominators are distinct and do not divide \(q_0\). On their common multiple with \(q_0\), use \(P=C_{q_0}+\sum_{d\in\mathcal D}C_d^*\). The finite computation verifies \(P\ge0\) by a positive lower bound for the base profile plus the separate minimum of each correction. Let \(J_N\) denote reflection and put \(\psi=P+J_NP\). On the odd integers in \((0,N)\) the quadratic tangent at \(2\psi\ge0\) gives
+\[
+ \frac1{2N}\sum(g+J_Ng)^2
+ \ge \frac1N\sum 2\psi(f+J_N f)-\frac1{2N}\sum(2\psi)^2
+ =\|\psi\|_{\mathrm{cyc}}^2+o(1).
+\]
+The norm is the probability norm on the common modulus. For the equality use the fixed-class means, odd-class density, and projection orthogonality. Reflection preserves reduced denominators. In the no-representation case the left side is at most \(E_f\), by disjointness and \(g^2\le f^2\). The resulting bound \(E_f\ge\Theta+o(1)\) uses
+\[
+ \Theta=\min_t\|C_{q_0}+J_tC_{q_0}\|_{\mathrm{cyc}}^2
+             +\sum_{d\in\mathcal D}\min_t\|C_d^*+J_t C_d^*\|_{\mathrm{cyc}}^2 ,
+\]
+where each minimum is over its own modulus. They give a common lower bound for every even \(N\).
+
+\subsection{Major-arc correlations}
+Let \(R_P(h)=\int_{\M(P)}|S|^2\e{-h\alpha}\,d\alpha\). The circle is symmetric, so this is real and even in \(h\). For any fixed tolerance \(\epsilon_0>0\) and fixed \(\sigma>0\), Pintz--Ruzsa \cite[Theorem 2 and Corollary 1]{PintzRuzsa2020} supply a cut point \(P\in[P_0N^{-\sigma},P_0]\), \(P_0\le N^{4/9-\sigma}\), for which uniformly at even \(0<|h|\le3X=o(N)\),
+\[
+ |R_P(h)-N\SSer(h)|\le\epsilon_0N\SSer(h)
+\]
+unless one of finitely many exceptional conductors \(r\) divides \(C(\epsilon_0)h\). The exceptional cases satisfy \(|R_P(h)|\ll_{\epsilon_0}N\SSer(h)\), also directly from the finite explicit formula and the bound on its generalized singular series. The odd squarefree parts of these conductors tend to infinity. This use of their theorem also defines \(P_{\mathrm{old}}\), by \(P_0=N^{4/9-10^{-7}}\), \(\sigma=10^{-7}\). A finite family of intervals can be used for the same \(S\): take the largest lower prime cutoff if necessary. The circle \(L^2\) norm of the difference of two such truncated sums is \(O(N^{(1-\kappa_{\min})/2}\log N)\). Thus changing the cutoff costs \(o(N)\) after pairing with either original sum, on any mask with any bounded multiplier in the energy. The no-shift normalization below follows for the common cutoff as well.
+
+For odd squarefree \(d\), put \(b_d=\prod_{p\mid d}(p-2)^{-1}\), \(C_0=\prod_{p>2}(1-(p-1)^{-2})\). The singular series at even \(h\ne0\) is \(2C_0\sum_{d\mid h}'b_d\), where the prime means odd squarefree. The sum \(\sum_d' b_d/\ord_d(2)\) converges by \cite[Lemma 1]{PintzRuzsa2020}. Let \(r_{ij}(h)\) count a difference of \(i\) and \(j\) ordered powers. With all but one exponent fixed the difference is \(m\pm2^j\). The number of exponents with \(d\mid h\) is at most \(L/\ord_d(2)+1\). For the \(+1\) term use only \(d\) dividing the product of the nonzero differences as the last exponent varies. Its logarithm is \(O(L^2)\). Including primes at most \(L^3\) costs \(O(\log L)\) in \(\prod(1+1/(p-2))\) by Mertens. Larger divisors contribute a bounded factor since the sum of their \(1/(p-2)\) is \(O(1/(L\log L))\). Thus the normalized tail \(d>D_0\) costs at most
+\(\sum_{d>D_0}'b_d/\ord_d(2)+O(\log L/L)\).
+If one also restricts to odd \(k\mid h\), the small \(d\) terms have period at least \(\ord_k(2)\ge\log_2(k+1)\). For \(k\to\infty\), first fix \(D_0\), then let \(N\to\infty\), then let \(D_0\to\infty\). The normalized weighted mass tends to zero. Apply this with the growing odd radical of each exceptional conductor after removing primes dividing \(C(\epsilon_0)\). This proves that the exceptional contributions average to \(o(NL^{i+j})\).
+
+Fixed \(d\) has a periodic limiting average, and \(r_{11}(0)=L\), whereas \(r_{ij}(0)\le 2L^{i+j-2}\) for \(i+j\ge3\), by uniqueness of a sum of two powers up to order. If \(z_q(a)\) is the average of \(\e{a2^j/q}\) over the orbit, collecting exact reduced denominators gives
+\[
+ L^{-i-j}\sum_{h\ne0}r_{ij}(h)\SSer(h)=2(1+A_{ij})+o(1),\qquad
+ A_{ij}=\sum_{q>1}'\frac{1}{\varphi(q)^2}
+                    \sum_{a\bmod q}^{*}z_q(a)^i\overline{z_q(a)^j}.
+\]
+Here \(C_0\sum_{d:q\mid d}' b_d/d=\varphi(q)^{-2}\) by Euler products. The tail bound proves convergence of the diagonal, and Cauchy--Schwarz gives absolute convergence off the diagonal. Each denominator contributes a Gram matrix, real by pairing \(a\) and \(-a\). Thus with \(v=(-b_0,-a_0,1)\), a finite truncation \(A_*\) bounds \(v^TAv\) above by \(v^TA_*v+(\sum |v_i|\sqrt{A_{ii}-(A_*)_{ii}})^2\). The certificate computes \(A_*\) at orders at most \(40\) and uses \(1+A_{11}<1.278444,\ A_{22}<.0555,\ A_{33}<.0136\). The last two bounds are reported in \cite[\S3.1]{JohnstonTrudgian2026} from \cite[Theorem 2]{KhalfalahPintz2006}. The \(A_{11}\) input follows from the bound for \(C_0R_0\) in \cite[p.~55]{PlattTrudgian2015}, or their bound for \(R_0\) and a truncated Euler product. See \cite[(14)--(23)]{LiLiuSix2026} for the Gram normalization. Use the certificate's upward rational rounding for the tail. Write \(M_v\) for its resulting bound.
+
+For \(W(P)=R_P(0)/(NL)\), the Ramanujan sum on each arc and Cauchy--Schwarz over the unit numerators give
+\[
+ R_P(0)\ge\sum_{q\le P/T}\frac{\mu(q)^2}{\varphi(q)}
+              \int_{-T/N}^{T/N}|S(\beta)|^2d\beta
+\]
+for fixed \(T>1\). The truncated primes exceed all the denominators, and the arcs are disjoint for \(2P^2<N\). The sum is \(\log P+O_T(1)\) by the usual totient Euler product. Partial summation and the prime number theorem give \(S(t/N)/N\to \int_0^1\e{tx}\,dx\) uniformly on bounded \(t\). Let \(N\to\infty\) and then \(T\to\infty\), using Plancherel. This gives \(W(P)\ge p_*\log2/\eta+o(1)\) for the whole finite family.
+
+\subsection{The minor-arc estimate with a nonperiodic mask}
+Set \(H_0=.11293,\ \tau=.004,\ c_0=.278,\ T_0(z)=|z^2-a_0z-b_0|^2+\tau |z|^4\).
+At \(\alpha+j/3\), write \(z_j,S_j\) for the corresponding values. The three \(S_j\) sum to zero since the primes exceed \(3\). To control the \(z_j\), let \(d\) denote half the difference of the averages over the even and odd indices. As \(L\to\infty\), \(z_{1,2}=-z_0/2\pm i\sqrt3\,d/2+O(1/L)\). Squaring the phases in the even and odd subaverages sends them to the other respectively, up to \(O(1/L)\). The bound \(|\mathbb E Z^2-(\mathbb E Z)^2|\le1-|\mathbb E Z|^2\) for unit complex \(Z\), applied to both, and subtraction give
+\[
+ |1+2z_0||d|+|d|^2\le1-|z_0|^2+O(1/L).
+\]
+The same variance bound for the entire orbit gives \(|z-z^2|\le1-|z|^2+O(1/L)\). In the limit this is \((3-2x)|z|^2\le1\) and hence \(x\ge-1/2\), since \((3-2x)x^2>1\) for \(x<-1/2\) in the disc.
+
+Here are the exact finite tests used at the limiting domain. On \(K\), \(T_0<.11473\), and for \(x\le.8025\) in \(K\), \(T_0<.11292\). For a potentially negative good point, \(x\in[.8025,.815]\), \(|y|\le.087\), and the bound on \(d\) gives \(|d|\le.1304\). Both side points have \(-.5\le x\le-.287\), \(|y|\le.157\), where \(|z|^2(H_0-T_0)>.00244\). The global variance region has \(T_0<.388\), so a bad point after adding \(c_0\) also contributes more than \(.00244\). Twice the maximal negative loss at the hot point is at most \(2(.815^2+.087^2)(.11473-.11293)<.00244\). These tests give
+\[
+ \sum_{j=0}^2|S_j|^2\{ |z_j|^2(H_0-T_0(z_j))+c_0 1_{E}(\alpha+j/3)\}\ \ge\ 0
+\]
+by \(|S_0|^2\le2(|S_1|^2+|S_2|^2)\) at any negative point. The strict bounds persist for large \(L\): a sequence of counterexamples has a convergent subsequence with fixed good and bad labels. Good labels are closed, and the global bound covers the limit of a bad label. The side bounds and the bound on twice the loss have fixed strict margins.
+
+Integrate this inequality on fibers wholly in \(\minor(P)\). A mixed fiber lies in \(\M(3P)\setminus\M(P/3)\), since translation by \(j/3\) changes a reduced denominator by a factor between \(1/3\) and \(3\) and preserves the distance to its center. There, the extra good-point loss is at most \((.115-H_0)|S|^2|z|^2\), and bad points can be paid by \(c_0|S|^2\) by the global bound above. Define \(\nu(U)=N^{-1}\int_U |S|^2|z|^2\), \(\mu(P)=N^{-1}\int_{\minor(P)\cap E}|S|^2\).
+
+Johnston--Trudgian's upper sieve bound \cite[Proposition 2]{JohnstonTrudgian2026} yields on the circle a nonzero even difference bound \((6.7814+\epsilon_0)N\SSer(h)/2\), after multiplying the prime pair count by \(\log^2N\). The bound is uniform for \(0<h<N\), and negative shifts follow by symmetry. The zero difference is \((1+o(1))N\log N\) by the prime number theorem. Consequently
+\[
+ \nu(\T)\le (6.7814+\epsilon_0)1.278444+\log2/\eta+o(1)<9.6
+\]
+for the fixed small \(\epsilon_0\) below. Subtracting the major-arc correlation formula instead gives
+\[
+ \nu(\minor(P))\le4.7814(1+A_{11})+\log2/\eta-W(P)+O(\epsilon_0)+o(1).
+\]
+
+To select \(P\), let \(p_-=4/9-5\cdot10^{-8},\ p_+=4/9-2.5\cdot10^{-8}\), and \(d=(p_+-p_-)/4097\). For \(0\le j<2048\), take the good \(P_j\) with upper endpoint exponent \(p_-+(2j+2)d\) and lower exponent less by \(d/2\), by the above selection theorem. Adjacent ratios eventually exceed \(9\), and \(P_j/3>P_{\mathrm{old}}\) eventually. Therefore the annuli of this finite family are pairwise disjoint. Take a member with \(\nu(\M(3P)\setminus\M(P/3))\le9.6/2048\). The cost is \((.115-H_0)9.6/2048=.000009703125\), and \(\mu(P)\le\mu(P_{\mathrm{old}})\). The correlation errors and all limits above hold on the finite family before choosing this member.
+
+\subsection{Closing the reflection}
+On the major arcs the signed weight contributes \(2(1-a_0-b_0)^2+2v^TAv+b_0^2W(P)+O(\epsilon_0)+o(1)\). All other zero-difference terms are \(o(1)\) after normalization. The major-arc contribution for the pure cube is at most \(2.0272+O(\epsilon_0)+o(1)\). Integrating the three-frequency inequality with the annulus cost yields
+\[
+\begin{split}
+ E_f+\tau E_3 \le {}&
+ 2(1-a_0-b_0)^2+2M_v+H_0(6.7814-2)1.278444\\
+ &+[b_0^2p_*+H_0(1-p_*)]\log2/\eta+\tau(2.0272)\\
+ &+c_0\mu(P)+.000009703125+O(\epsilon_0)+o(1).
+\end{split}
+\]
+The coefficient of \(W(P)\) before replacing it is \(b_0^2-H_0<0\). The relative major-arc and sieve errors can be bounded in total by \(8\epsilon_0+o(1)\): use \(|1+A_{ij}|\le1+A_{11}<1.278444\) and bound the signed and cubic errors by \(2(1+A_{11})[(1+a_0+b_0)^2+\tau]\epsilon_0\). The minor-arc second moment adds at most \(3H_0(1+A_{11})\epsilon_0\).
+
+The coefficient of \(\log 2/\eta\) is positive, so the finite budget may be tested at \(\eta=.75\). The certificate verifies that \(\Theta+4\tau\) exceeds the upper bound before its annulus, exceptional-mass and error terms by more than \(.00060922\). Even with \(\mu(P)\le.00213+o(1)\), the reserve before the two error terms exceeds \(.000007376875\). With \(\epsilon_0=10^{-10}\) it stays positive. Equation \eqref{exceptionmass} supplies the stronger \(\mu(P)=o(1)\) in our range of \(\eta\). The no-representation bounds contradict the displayed estimate. A reflected pair in the support of \(r_3\) yields the requisite primes and six powers. Their total is at most \(6X\le N^\eta\le N^\varepsilon\). This proves Theorem~\ref{theorem}.

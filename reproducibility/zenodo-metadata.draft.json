@@ -1,0 +1,24 @@
+{
+  "metadata": {
+    "title": "AI-Assisted Research on the Linnik–Goldbach Problem",
+    "version": "1.0-draft",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "access_right": "closed",
+    "creators": [
+      {
+        "name": "Chen, ZG"
+      }
+    ],
+    "description": "Local draft metadata for the stage manuscript and supporting research artifacts. The analytic argument is awaiting independent review. The archive includes exact Python checks and finite Lean propositions.",
+    "keywords": [
+      "Linnik–Goldbach problem",
+      "powers of two",
+      "analytic number theory",
+      "circle method",
+      "exact certificates",
+      "AI-assisted research"
+    ],
+    "language": "eng"
+  }
+}

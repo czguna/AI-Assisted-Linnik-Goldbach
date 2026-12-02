@@ -1,0 +1,31 @@
+\section{Finite certificates and verification scope}
+The accompanying programs use integers and rational numbers for all comparisons in the proof. No search over sampled values of \(N\) is used. Floating-point conversions in the certificate output report already verified bounds.
+
+\paragraph{Transfer and entropy.}
+On each dyadic interval the variation of \(s\cos(2\pi y)+t\sin(2\pi y)\) from its midpoint is at most \(\pi\sqrt{s^2+t^2}/8192\). The program encloses \(\pi\) by the alternating Machin series, the midpoint trigonometric values by Taylor bounds, and the exponential by a Taylor enclosure followed by outward-rounded squaring. It verifies the positive-vector bound row by row. The iteration used to choose the positive vector does not enter the proof of its inequalities. The entropy lower bound is checked by the positive series for \(I(\lambda')\).
+
+\paragraph{Phase intervals.}
+With \(U=|z|^2\), the tested polynomial is
+\[
+ (1+\tau)U^2+(a_0^2+2b_0-2a_0x)U-4b_0x^2+2a_0b_0x+b_0^2.
+\]
+On an interval of \(x\), enclose \(U\) using the radial, directional or variance bounds. The maximum occurs at an endpoint of the \(U\)-interval by convexity. At each such endpoint the polynomial is concave in \(x\), so the clipped vertex and the two endpoints suffice. For the positive side bound multiply by the exact lower bound for \(x^2\). The dyadic subdivision accepts complete intervals, with 284 terminal intervals in the supplied run.
+
+\paragraph{Fourier matrices and the reflection threshold.}
+For each reduced denominator, count ordered \(i\)-term sums of \(2^j\bmod q\) over a full period by integer cyclic convolution. If \(n_i(r)\) counts sums at \(r\), their Gram entry is
+\[
+ (A_q)_{ij}
+ =\frac{\sum_{r,s}n_i(r)n_j(s)c_q(r-s)}
+        {\varphi(q)^2\ord_q(2)^{i+j}},\qquad
+ c_q(h)=\sum_{d\mid(q,h)}d\mu(q/d).
+\]
+The enumerated moduli are the squarefree divisors with \(q>1\) and order at most \(40\) of \(2^m-1\) for \(1\le m\le40\), deduplicated. This gives 659 moduli. The diagonal caps of the infinite sum are inputs from the literature, as specified in the proof. Positive semidefiniteness of the missing tail justifies the upper bound with upward rounding. Separately, the cyclic profiles and each reflection norm are exact rational sums. The minimum for each profile is taken over its full modulus. The positivity of the sum of the profiles is certified globally using a lower bound for the base profile and the individual minima of the exact-denominator profiles. This procedure does not sample the common modulus. Divisibility and fiber sums verify the exact-denominator assertions.
+
+\paragraph{Reproduction.}
+From the repository root, run these commands.
+\begin{quote}
+\small\ttfamily
+python certificates/six-power-stage-parameters.py --eta .786765\par
+python certificates/six-power-energy-good-revised-certificate.py
+\end{quote}
+The accompanying Lean module checks a finite selection of rational, algebraic and mask lemmas. It does not encompass the transfer calculation, the analytic estimates, or Theorem~\ref{theorem}. The proof uses the stated external analytic results and the finite checks explained here. ZG Chen is responsible for the manuscript. ChatGPT and Codex assisted with derivations, audits, certificate code and drafting. The repository includes a statement of AI contributions.

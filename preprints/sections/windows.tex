@@ -1,0 +1,84 @@
+\section{Low rational heights}\label{windows}
+Consider a shell with \(u+b<5/6-\Delta\). Set \(F=2Q\) and choose \(H\asymp QN/D\) small enough that its additive windows lie in \(|\xi|\le 1/(2H)\). We use \(\ell=\log N\). The shell conditions give
+\begin{equation}\label{ineqwindow}
+ H\gg \sqrt N,\quad F^2/H^2\ll N^{-1},\quad F^2N/H\ll N^{5/6-\Delta},
+ \quad Q/P_{\mathrm{old}}\ll N^{-.0555},\quad H\ll N^{.95}.
+\end{equation}
+Indeed \(D\gg N^{p_*}\), so \(Q/P_{\mathrm{old}}\ll N^{5/6-\Delta-2p_*}\). The two upper bounds for \(H\) and for \(Q/P_{\mathrm{old}}\) follow with room in the exponents. Fix \(J\ge12\), \(W=N/\ell^J\), and a smooth \(0\le w\le1\) supported in \([W,N-W]\), equal to \(1\) on \([2W,N-2W]\), with total variation \(O(1)\) and \(\|w'\|_\infty\ll W^{-1}\). Parseval gives
+\begin{equation}\label{ends}
+ \left\|S-\sum_n w(n)\Lambda(n)\e{n\,\cdot}\right\|_2^2
+ \ll W\ell^2+N^{1/2}\ell^{O(1)}=o(N).
+\end{equation}
+This is a bound on the whole circle and is charged once over the union of the shells.
+
+\subsection{An interval zero kernel}
+Let \(\chi\) be primitive of conductor \(f\le F\), including \(\zeta\) at \(f=1\). For \(Y\gg W\), \(Y\ll N\), \(0\le h\le H\) and any subset \(\mathcal R\) of its nontrivial zeros of heights \(O(Y)\), counted with multiplicity, write \(V=Y/H\). Then
+\begin{equation}\label{zero-kernel}
+ \frac1{YH^2}\int_Y^{2Y}\left|
+ \sum_{\varrho\in\mathcal R}\frac{(x+h)^{\varrho}-x^{\varrho}}{\varrho}
+ \right|^2 dx
+ \ll \ell \sum_{\varrho=\beta+i\nu\in\mathcal R} Y^{2\beta-2}
+             \min(1,V^2/(1+|\nu|)^2).
+\end{equation}
+Use a fixed smooth majorant for \([1,2]\) with compact positive support as the integration weight after scaling by \(Y\). For \(0\le t\le H\), expand the square of a sum of \((x+t)^{\varrho-j}\) with \(j=0,1\). Changing to \(y=(x+t)/Y\), the scaled kernel has oscillation \(e^{i(\nu-\nu')\log y}\) and bounded first and second derivatives of the amplitude in \(\log y\), uniformly in \(t\). Two integrations by parts give \(O((1+|\nu-\nu'|)^{-2})\). There are \(O(\ell)\) zeros per unit height for each \(\chi\), so Schur's bound gives \(\ll \ell Y\sum |c_\varrho|^2Y^{2\beta-2j}\) with any coefficients \(c_\varrho\). For \(|\nu|\le V\), express each quotient in \eqref{zero-kernel} as \(\int_0^h(x+t)^{\varrho-1}dt\), apply Cauchy--Schwarz in \(t\), and use \(j=1\). For high zeros, split the endpoints and use \(j=0\) with \(c_\varrho=1/\varrho\). The kernel is uniform over all subsets and over \(h\in[0,H]\).
+
+We use the classical local zero count and log-derivative estimate for primitive \(L\)-functions \cite[\S5.3, Proposition 5.7]{IwaniecKowalski2004}. For the required form, Jensen's formula on the disc of radius \(3\) about \(2+it\) gives \(O(\log(f(3+|t|)))\) zeros in the disc of radius \(5/2\). The center value is bounded below by the Euler product. The function on the larger disc is polynomially bounded by the functional equation and convexity, after clearing the pole of \(\zeta\). The smaller disc contains the strip segment \(|\operatorname{Im}\varrho-t|\le1\). Subtracting the Hadamard log derivatives at \(2+it\) and \(\sigma+it\), the terms at distance \(>1\) have summable weights \(O(|t-\operatorname{Im}\varrho|^{-2})\) for \(-1/2\le\sigma\le2\). Restoring gamma and pole terms, for large \(|t|\) we obtain
+\[
+ \frac{L'}{L}(\sigma+it,\chi)=\sum_{|\nu-t|\le1}\frac{1}{\sigma+it-\varrho}
+ +O(\log(f(3+|t|))).
+\]
+
+For each \(Y,\chi\), select \(T_\chi\in[2Y,2Y+1]\) with both horizontal lines at distance \(\gg\ell^{-1}\) from all relevant zero ordinates. The count just proved allows this selection, and the horizontal log derivatives are \(O(\ell^2)\). Truncated Perron on \(c=1+1/\log Y\), with the difference kernel \(((x+h)^s-x^s)/s\), gives uniformly in \(Y\le x\le 2Y\) and \(0\le h\le H\)
+\begin{equation}\label{perron}
+ \sum_{x<n\le x+h}\Lambda(n)\chi(n)
+ =\mathbf 1_{f=1}h-\sum_{|\operatorname{Im}\varrho|<T_\chi}\frac{(x+h)^{\varrho}-x^{\varrho}}{\varrho}
+ +O(\ell^2).
+\end{equation}
+Here the truncation for each endpoint \(y\) is bounded by summing
+\[
+ \Lambda(n)(y/n)^c\min(1,(T_\chi|\log(y/n)|)^{-1}).
+\]
+For \(n\asymp y\) this is a harmonic sum times \(O(\ell)\). Away from \(y\) use \(\sum_n(\log n)n^{-c}\ll\ell^2\). Integer endpoints change the half-weight convention by \(O(\ell)\). Shift to \(\operatorname{Re}s=-1/2\), where the functional equation gives \(L'/L\ll\log(f(2+|\operatorname{Im}s|))\). The horizontal integrals are \(O(\ell^2 Y/T_\chi)\) and the left integral is \(O(Y^{-1/2}\ell^2)\). The difference kernel is regular at zero, so a trivial zero there costs \(O(H/Y)\). Nontrivial zeros arbitrarily near zero retain the regular difference quotient. This is the interval form of the explicit formula, with endpoint conventions as in \cite[(10)]{PlattRamare2017}.
+
+\subsection{Mean square and the modes left by density}
+Put \(A=12/5+\Delta/2\) and \(\theta=5/6-\Delta/2\). The Montgomery--Huxley bound \cite[(1.2)]{Koukoulopoulos2015} gives
+\[
+ \sum_{f\le F}\sum_{\chi\bmod f}^{*}N(\sigma,T,\chi)
+ \ll_A(F^2T)^{A(1-\sigma)}\log^{O(1)}(2FT)
+ \quad (1/2\le\sigma\le1,\ T\ge2).
+\]
+It includes conductor one. Equation \eqref{ineqwindow} gives \(F^2V\le Y^\theta\). Both \(\omega=2-A\theta=(47/60)\Delta+\Delta^2/4\) and \(2-A/2\) are strictly positive. Fix large \(C_1,C_2>0\), \(a_0=C_1\log\ell/\ell\), \(T_0=(N/H)\ell^{C_2}\). Set aside the zeros with \(\beta>1-a_0\) and \(|\nu|\le T_0\). There are \(\ell^{O(1)}\) of them across all primitive characters, by the density bound at \(1-a_0\). Moreover \(T_0\ll N^{.51}\), so each \(T_\chi\) exceeds \(T_0\) eventually.
+
+For the remaining zeros with \(\beta\ge1/2\), split the height into \(|\nu|\le V\) and \(U/2<|\nu|\le U\) with dyadic \(U\ge V\), splitting at \(T_0\) when needed. Split real parts into strips of width \(1/\log Y\). On each strip with real part represented by \(\sigma\),
+\[
+ Y^{2\sigma-2}(F^2U)^{A(1-\sigma)}
+ \le Y^{-\omega(1-\sigma)}(U/V)^{A/2}.
+\]
+The unsplit low-height range uses \(U=V\). Multiply by the kernel weight in \eqref{zero-kernel}. Below \(T_0\) the total is \(\ell^{O(1)}Y^{-\omega a_0}\), by the geometric sum in \(U/V\). Above it the total is \(\ell^{O(1)-C_2(2-A/2)}\). The bounds on the logarithmic factors are independent of \(C_1,C_2\). For \(\beta<1/2\) use the local count and \(Y^{2\beta-2}\le Y^{-1}\), giving \(O(F^2\ell^{O(1)}/H)\). This is small by \eqref{ineqwindow}.
+
+For each \(\chi\) let \(\mathcal Z_\chi\) denote its set-aside zeros and put
+\[
+ b_\chi(n)=\Lambda(n)\chi(n)-\mathbf 1_{f=1}
+              +\sum_{\varrho\in\mathcal Z_\chi}n^{\varrho-1}.
+\]
+An interval sum of \(n^{\varrho-1}\) differs from its integral by \(O(Y^{\beta-1}(1+h(1+|\nu|)/Y))\) by total variation. For the set-aside modes \(HT_0/Y\ll\ell^{J+C_2}\). Together with \eqref{perron}, the total squared discretization and truncation errors after normalizing by \(YH^2\) are \(O(F^2\ell^{O(1)}/H^2)\). Thus for any fixed \(B_1>0\), after choosing \(C_1,C_2\) sufficiently large, the sum over primitive characters of the fixed-length mean squares of \(b_\chi\) on \([Y,2Y]\) is \(O(YH^2\ell^{-B_1})\), uniformly for every \(0\le h\le H\).
+
+For the weighted short sums, partial summation gives
+\(w(x+H)B_\chi(x,H)-\int_0^H w'(x+t)B_\chi(x,t)\,dt\), with \(B_\chi(x,t)=\sum_{x<n\le x+t}b_\chi(n)\). Cauchy--Schwarz and \(\|w'\|_\infty\ll W^{-1}\) pay at most a bounded factor since \(H\ll W\). Sum dyadic \(Y\) across the support using \(\sum Y\ll N\). The Fourier transform of the interval indicator has modulus \(|\sin(\pi H\xi)/(\pi\xi)|\gg H\) for \(|\xi|\le1/(2H)\). Plancherel then gives the Gallagher estimate
+\[
+ \sum_{f\le F}\sum_\chi^*\int_{|\xi|\le1/(2H)}
+ \left|\sum_n w(n)b_\chi(n)\e{n\xi}\right|^2d\xi\ll N\ell^{-B_1}.
+\]
+
+\subsection{The original arcs and the exceptional numerators}
+For \(f=1\), the Vinogradov--Korobov zero-free region \cite[Theorem 1.1]{MossinghoffTrudgianYang} has width \(\gg\ell^{-2/3}(\log\ell)^{-1/3}\) for \(3\le|\nu|\le T_0\), and bounded heights follow by compactness and nonvanishing on \(\operatorname{Re}s=1\). There are no set-aside zeros of \(\zeta\). For \(f\ge3\), Iwaniec's region \cite[Theorem 2]{Iwaniec1974} has width \(\gg\ell^{-3/4}(\log\ell)^{-3/4}\) when \(\log\operatorname{rad}(f_{\mathrm{odd}})\le\sqrt\ell\), aside from a possible real simple zero for a real character. Both widths exceed \(a_0\) eventually. Keep all set-aside real zeros, regardless of conductor. Any nonreal set-aside zero has conductor with large odd radical, and every inducing modulus \(q=2^v d\) therefore satisfies \(\log d>\sqrt\ell\).
+
+For such \(q\) and every real \(\xi\), the fraction of all \(a\bmod q\) with \(|z(a/q+\xi)|>1/5\) is \(O_k(\ell^{-k/2})\), for every fixed \(k\). To prove this, partition the powers into blocks of length at most \(M=\min(L,\lfloor\log_2(d)/2\rfloor)\). In the \(2k\)-th moment for a block, starting at exponent \(i+1\), orthogonality reduces a sum of powers modulo \(q/(q,2^i)\ge d\) to integer equality, since \(k2^M<d\) eventually. Each integer has \(O_k(1)\) ordered \(k\)-term representations. Reverse binary carrying from the unique binary expansion to a forest with \(k\) leaves to see this. The unnormalized \(L^{2k}\) norm on the grid is thus \(O_k(\sqrt{\text{block length}})\). Sum the norms by Minkowski, using \(\sum\sqrt{\text{block length}}\ll L/\sqrt M\), and apply Markov's inequality. All actual \(\xi\) phases have modulus \(1\) in the moment bound.
+
+Expand the smoothed prime polynomial at \(a/q+\xi\) in characters of the original \(q\). A character induced from conductor \(f\) has Gauss coefficient \(\tau_q(\bar\chi)/\varphi(q)\), whose squared numerator is \(f\) when nonzero \cite[Lemma 4.2]{PintzExplicitI2018}. Replacing it by the primitive polynomial changes only prime powers based at divisors of \(q\), of mass \(O(\ell^2)\). The original nonunit terms cost the same. After orthogonality on the full unit group, the total square error over this shell is \(O(Q^2\ell^{O(1)}/H)\), which is negligible by \eqref{ineqwindow}. Orthogonality reduces the primitive residual to the above Gallagher estimate with conductor weights, using
+\[
+ \sum_{q\asymp Q,\ f\mid q}\frac{f}{\varphi(q)}\ll\ell^{O(1)}.
+\]
+For example \(\varphi(fm)\ge\varphi(f)\varphi(m)\) and \(\sum_{m\le x}1/\varphi(m)\ll\log(2x)\). Take \(B_1\) sufficiently large.
+
+The principal mode and real zeros have polynomials \(U_\beta(\xi)=\sum_n w(n)n^{\beta-1}\e{n\xi}\), with \(\beta=1\) for the pole. Total variation gives \(|U_\beta|\ll\min(N,\|\xi\|^{-1})\). The original mask forces \(|\xi|>P_{\mathrm{old}}/(qN)\) since \(q<P_{\mathrm{old}}\). Their tail energy is at most \(O(NQ/P_{\mathrm{old}})\) times fixed logarithmic factors, by full unit orthogonality and the conductor sum. For each nonreal mode, Parseval gives \(\int_\T|U_\varrho|^2\le N\). Restrict the numerators first, at each actual \(\xi\), to \(E\subset\{|z|>1/5\}\). The loss relative to the full unit group is bounded above by \(O_k(q\ell^{-k/2}/\varphi(q))\). Cauchy--Schwarz across the \(\ell^{O(1)}\) modes and the same conductor sum allow \(O(N\ell^{-5})\) after choosing \(k\) sufficiently large. The order of choice is \(J,\Delta,B_1\), then \(C_1,C_2\), then \(k\). Constants are uniform in the shell. Adding the logarithmically many shells and paying \eqref{ends} once gives \(o(N)\) for all low shells.
