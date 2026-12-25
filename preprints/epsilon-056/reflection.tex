@@ -1,0 +1,93 @@
+\section{Reflection and the global comparison}
+Set
+\[
+ a=.2905,\quad b=.09,\quad \tau=.004,\quad v=(-b,-a,1)^t,\qquad
+ T(z)=|z^2-az-b|^2+\tau |z|^4 .
+\]
+The numerical checks in Section~\ref{comp} give $T(z)\le H_0=.10985$ on $K$ for the actual sums when $N$ is large. Let $R_i(n)$ be the coefficient of $e(n\alpha)$ in $S z^i$. These are ordered counts with weight $(\log p)/L^i$. Put $f=R_3-aR_2-bR_1$. Parseval gives
+\[
+ {\cal E}=N^{-1}\sum_{n\in\Z}(f(n)^2+\tau R_3(n)^2)
+          =N^{-1}\int_\T |S|^2|z|^2T(z).
+\]
+
+\subsection{A lower bound if representation fails}
+Let $I$ consist of the odd integers in $(0,N)$ and put $(\mathcal J h)(n)=h(N-n)$. The mass of $R_3$ on $I$ is $N+o(N)$ by the prime number theorem, since the cost of the two ends is $O((3\cdot 2^L+N^{1-\kappa})\log N)$. If the conclusion fails, the positive support of $R_3$ on $I$ is disjoint from its reflection, including at a possible fixed point. Its size is at most $N/4+O(1)$. Thus $N^{-1}\sum R_3^2\ge4+o(1)$ and $g=f_+$ has the same disjointness property.
+
+For any fixed odd squarefree $d$, let $\pi_d$ be uniform probability on the units modulo $d$ and $u_d$ uniform on the orbit of 1 under doubling. Convolutions here use counting measure. The conditional average of $f/2$ over $I$ in each residue class modulo $d$ is
+\[
+ d\pi_d*(u_d^{*3}-a u_d^{*2}-b u_d)+o(1)
+\]
+by the prime number theorem for fixed arithmetic progressions and averaging the exponents over full periods with a bounded remainder. For the projection onto frequencies of exact denominator $d$, replace $d\pi_d$ by $\mu(d)c_d(r)/\varphi(d)$, where $c_d(r)=\sum_{a\bmod d}^{*}e(ar/d)$ is the Ramanujan sum. This follows by discrete Fourier inversion.
+
+Take the entire projection at modulus 42315 and add the exact-denominator projections for
+\[
+ 17e\ (e\mid105),\qquad 73,\ 511,\ 23,\ 127,\ 89,\ 341.
+\]
+These denominators are distinct and none divides 42315. Denote the sum by $P_0$, omitting the asymptotic errors. All functions can be viewed on a fixed common period. With $\psi=P_0+\mathcal J P_0$ the finite calculation gives $\min P_0>.08756$ and
+\[
+ \|\psi\|_{\rm per}^2+4\tau>1.575773079775
+\]
+for every reflection center, with the norm taken in period probability. Reflection preserves exact denominators. Orthogonality therefore permits summing the separate minima. On $I$, using the tangent at $2\psi$, we have
+\[
+ \frac1N\sum_{\Z} f^2
+ \ge\frac1{2N}\sum_{I}(g+\mathcal J g)^2
+ \ge\frac1{2N}\sum_{I}\{4\psi(f+\mathcal J f)-4\psi^2\}
+ =\|\psi\|_{\rm per}^2+o(1).
+\]
+The last step uses the projection of $f+\mathcal Jf$ onto the selected frequencies, which is $2\psi+o(1)$ on average in each class of the common period after projecting. The endpoints and the varying residue of $N$ are harmless since the period is fixed.
+
+\subsection{Averaging the nonzero shifts}
+Write $c_0=\prod_{p>2}(1-(p-1)^{-2})$. For nonzero even $h$ let
+\[
+ \mathfrak S(h)=2c_0\sum_{d\mid h}' b_d,\qquad b_d=\prod_{p\mid d}(p-2)^{-1},
+\]
+where the prime restricts to odd squarefree integers. Write $o_d=\operatorname{ord}_d(2)$, $o_1=1$, and $z_d(s)=o_d^{-1}\sum_{k=1}^{o_d}e(s2^k/d)$. We use the convergent series $\sum_d' b_d/o_d$ of \cite[Lemma 1]{PintzRuzsa2020}, in the notation of \cite[(15)]{LiLiuSix2026}.
+
+Let $r_{ij}(h)$ count differences of an ordered $i$-sum and an ordered $j$-sum of the selected powers. The argument of \cite[Lemma 3.1 and Proposition 3.2]{LiLiuSix2026} applies as $L\to\infty$. Here are the uniformity details. Fix all exponents but one, so $h=m\pm 2^k$. The number satisfying $d\mid h$ is at most $L/o_d+1$. Pay the additive 1 only for $d$ dividing the product of the nonzero $|m\pm2^k|$. Its logarithm is $O(L^2)$. The product of $1+1/(p-2)$ over its odd prime factors is $O(\log L)$, by Mertens up to $L^3$ and the bound on the number of larger factors. Thus the normalized error is $O(\log L/L)$. Imposing $d'\mid h$ as well, for any odd $d'\to\infty$, replaces $o_d$ by $o_{[d,d']}$. This tends to infinity for each fixed $d$ and is at least $o_d$. It follows by truncation that the normalized singular-series contribution with $d'\mid h\ne0$ is $o(1)$.
+
+For fixed $d$, take the limit of the periodic exponent averages. The zero shift has weight $1/L$ for $(1,1)$ and $O(L^{-2})$ otherwise, since a fixed sum of two powers has at most two ordered representations. Grouping the finite additive Fourier frequencies by reduced denominator, and using $c_0\sum_{d:\,q\mid d}' b_d/d=\varphi(q)^{-2}$ (sum over multiples $d$ of odd squarefree $q$), gives
+\[
+ \frac{\sum_{h\ne0}r_{ij}(h)\mathfrak S(h)}{L^{i+j}}
+ =2(1+A_{ij})+o(1),\qquad
+ A_{ij}=\sum_{q>1}'\frac{\sum_{s\bmod q}^* z_q(s)^i\overline{z_q(s)^j}}{\varphi(q)^2}.
+\]
+The diagonal uses nonnegative summands and the preceding tail bound. Cauchy--Schwarz justifies the mixed sums. Each group of denominators contributes a real positive semidefinite matrix. We use just the three inequalities in \cite[(22)]{LiLiuSix2026},
+\[
+ A_{11}<.279,\qquad A_{22}<.0555,\qquad A_{33}<.0136 .
+\]
+
+\subsection{One major-arc cutoff}
+Fix an arbitrarily small tolerance $\epsilon_0>0$ and choose $\kappa>0$ sufficiently small. We use \cite[Theorem 2 and Corollary 1]{PintzRuzsa2020} in the form \cite[(24)--(28), Lemma 4.1]{LiLiuSix2026}. There is a choice $N^{.44}\le P\le N^{4/9-1/450}$ such that for $0<|h|\le3J$, $h$ even,
+\[
+ R_P(h)=\int_{\M(P)}|S(\alpha)|^2 e(-h\alpha)\,d\alpha
+       =N\mathfrak S(h)(1+O(\epsilon_0))
+\]
+except possibly if one of $O_{\epsilon_0}(1)$ moduli divides $c_{\epsilon_0}h$. Here $c_{\epsilon_0}$ is fixed, the odd squarefree parts tend to infinity, and on exceptions $|R_P(h)|\ll_{\epsilon_0}N\mathfrak S(h)$. Indeed $3J=o(N)$ lies inside the cited range. Removing prime factors of $2c_{\epsilon_0}$ leaves an odd divisor of $h$ tending to infinity, so all exceptional contributions are negligible by the preceding argument. This two-sided error control precedes multiplication by any negative coefficient.
+
+Write $W_P=R_P(0)/(NL)$. For fixed $D>1$ use the disjoint arcs $|\xi|\le D/N$ at denominators $q\le P/D$. All primes in $S$ exceed $q$. Summing $S(a/q+\xi)$ over the reduced numerators gives $\mu(q)S(\xi)$. Cauchy--Schwarz yields
+\[
+ R_P(0)\ge\sum_{q\le P/D}\frac{\mu(q)^2}{\varphi(q)}
+                      \int_{-D/N}^{D/N}|S(\xi)|^2d\xi.
+\]
+The sum of coefficients up to $x$ is $\log x+O(1)$, by factoring its Dirichlet series as $\zeta(1+s)$ times a product with value 1 at zero and absolutely summable coefficients with a logarithmic weight. By the prime number theorem $S(t/N)/N\to\int_0^1 e(ut)du$ uniformly for bounded $t$. Letting first $N$ and then $D$ tend to infinity and using Plancherel gives $\liminf W_P\ge .44\log2/\eta$.
+
+\subsection{Comparison of energies}
+Write $\nu(B)=N^{-1}\int_B |S|^2 |z|^2$. The uniform prime-pair estimate of \cite[Proposition 2]{JohnstonTrudgian2026} gives at each positive $h\le3J$ an upper bound $(6.7814+o(1))N\mathfrak S(h)/2$ for the weighted prime-pair count, since both logs are at most $\log N$. Negative differences are symmetric. The zero shift contributes at most $\log2/\eta+o(1)$ by the prime number theorem. Consequently
+\[
+ \nu(\T)\le 6.7814(1+A_{11})+\log2/\eta+o(1),\qquad
+ \nu(\M(P))=2(1+A_{11})+W_P+O(\epsilon_0)+o(1).
+\]
+On the major arcs, all zero shifts other than $(1,1)$ contribute $O(\log N/L^2)=o(1)$ to the energy. Hence
+\[
+ \int_{\M(P)}T\,d\nu
+ =2(1-a-b)^2+2v^tAv+2\tau(1+A_{33})+b^2W_P+O(\epsilon_0)+o(1).
+\]
+On the minor arcs \eqref{exceptional} and the pointwise bound give $\int_{\mi(P)}T\,d\nu\le H_0\nu(\mi(P))+o(1)$. Since $b^2-H_0<0$, the lower bound on $W_P$ applies. With the finite upper bound $M_v$ of Section~\ref{comp},
+\[
+\begin{split}
+ {\cal E}&\le 2(1-a-b)^2+2M_v+2.0272\tau+4.7814(1.279)H_0\\
+ &\quad +[.44b^2+.56H_0]\, .693147181/\eta+O(\epsilon_0)+o(1)\\
+ &<1.575728115966+O(\epsilon_0)+o(1).
+\end{split}
+\]
+The coefficient .56 in the bracket is $1-.44$. The implied constant at $\epsilon_0$ is bounded independently of the tolerance by the bounded singular averages. The constants depending on the exceptional moduli multiply only terms tending to zero for fixed tolerance. The difference from the lower bound exceeds .00004496 before these errors. Choose the tolerance first and then $N$ large. This contradicts failure of representation, proving Theorem~\ref{thm} since $6J\le N^\eta$.

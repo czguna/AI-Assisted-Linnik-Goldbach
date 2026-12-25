@@ -1,0 +1,19 @@
+exact scale checks passed
+new suffix intervals 17 good region 14/25 561
+proper reductions (left,right) Counter({(True, True): 16002, (False, False): 378})
+Mersenne stress arithmetic passed
+direction 1 min relative gap >=  205804 *1e-9
+direction 2 min relative gap >=  193576 *1e-9
+direction 3 min relative gap >=  223317 *1e-9
+direction 4 min relative gap >=  1530581 *1e-9
+direction 5 min relative gap >=  1542342 *1e-9
+direction 6 min relative gap >=  1296707 *1e-9
+direction 7 min relative gap >=  1169498 *1e-9
+direction 8 min relative gap >=  777329 *1e-9
+diagonals and signed finite term x1e12 270045493263 54445814674 12691732133 21551410859
+min profile enclosure x1e15 87561285463537 87561285463538
+lower enclosure x1e15 1575773079775343 1575773079775344
+vAv cap enclosure x1e15 23863678510380 23863678510381
+upper enclosure x1e15 1575728115965545 1575728115965546
+gap enclosure x1e15 44963809797 44963809798
+PASS finite checks only

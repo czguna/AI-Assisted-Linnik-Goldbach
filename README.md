@@ -1,8 +1,8 @@
 # AI-Assisted Research on the Linnik–Goldbach Problem
 
-This independent research project studies how small the total contribution of six powers of two can be in a Linnik–Goldbach representation. The draft manuscript gives an argument for every fixed ε > log(2)/(2 × 0.440505) = 0.786764259838078239… . The full analytic proof awaits independent review. The ε = 0.75 and arbitrary positive exponent problems remain open in this project.
+This independent research project studies how small the total contribution of six powers of two can be in a Linnik–Goldbach representation. The latest candidate proof claims a total shift at most $N^{14/25}$ for all sufficiently large even integers $N$. The manuscript is available for independent mathematical review.
 
-**Start with the [manuscript PDF](preprints/short-shift.pdf) or the [LaTeX source](preprints/short-shift.tex).** Read the [proof map and audit](proofs/README.md) alongside it. The [result ledger](RESULTS.md) records which claims have finite checks, analytic proofs, conditional hypotheses or unresolved inputs.
+**Start with the [0.56 manuscript PDF](preprints/epsilon-056/main.pdf), [LaTeX source](preprints/epsilon-056/main.tex), or [reproduction archive](preprints/epsilon-056/six-power-056-english-paper-v1-frozen.zip).** The [proof and reference audit](preprints/epsilon-056/audit.md) identifies the analytic inputs for review. The [result ledger](RESULTS.md) records the scope of the finite checks. The [earlier stage manuscript](preprints/short-shift.pdf) is also available.
 
 | Directory | Contents |
 | --- | --- |
@@ -17,4 +17,4 @@ This collection draws on the publication structure of [openai/math](https://gith
 
 ZG Chen maintains this project and credits ChatGPT for AI research assistance. See [release notes](reproducibility/github-release-v1.0-draft.md), [licensing terms](LICENSE) and [version history](CHANGELOG.md).
 
-中文说明：本资料包的阶段阈值为严格不等式。Python 和 Lean 仅覆盖列明的有限命题。ε = .75 和任意固定正指数仍待解决。
+中文说明：本次公开 ε = 0.56 英文候选证明、审计和复现材料。计算证书覆盖列明的有限不等式。全文解析推导有待独立审查。

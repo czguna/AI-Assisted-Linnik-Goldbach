@@ -1,0 +1,58 @@
+Set $\rho=.415$, $\gamma=.335$. We have $\eta\rho>\gamma\log2$.
+Let \(\lambda=.86077\), \(R=\lambda^2/2\), and \(x+iy=z\). The good set \(K\) in the closed unit disc is defined by
+\[
+ x\le \frac{R+\sqrt{R^2+4R}}2,\qquad (1+R-x)|z|^2\le R,\qquad
+ s x+t|y|\le c+\rho-.435954
+\]
+for each row of the following table. Put \(E=\{\alpha:z(\alpha)\notin K\}\).
+\[
+\begin{array}{r|rrr}
+ &s&t&c\\\hline
+1&1.039&.034&.84118\\
+2&1.031&.136&.83708\\
+3&1.143&.564&.96146\\
+4&1.65&8.297&4.15093\\
+5&0&7.84&3.6814\\
+6&-.492&7.504&3.48989\\
+7&-.932&7.079&3.27957\\
+8&-2.328&5.137&2.50072
+\end{array}
+\]
+The disc \(|z|\le1/5\) lies in \(K\). For example the radial inequality follows from \((1+R+1/5)/25<R\), and the linear ones from \((|s|+|t|)/5<c+\rho-.435954\).
+
+\begin{lemma}\label{grid}
+The set \(E\) is covered by \(O(JN^{-\gamma})\) half-open dyadic intervals of length \(1/J\).
+\end{lemma}
+
+\begin{proof}
+For \(w(t)=s\cos(2\pi t)+t_1\sin(2\pi t)\), the two preimages under doubling have opposite values of \(w\). Hence the product of \(e^{w}/\cosh w\) along \(L\) consecutive iterates has integral \(1\). The mean of \(w^2\) is, up to \(O((s^2+t_1^2)/L)\),
+\[
+ V=\tfrac12((1+x)s^2+2ys t_1+(1-x)t_1^2).
+\]
+Concavity of \(v\mapsto\log\cosh\sqrt v\), whose derivative is bounded by \(1/2\), gives a bounded exponential moment for \(L(sx+t_1y-\log\cosh\sqrt V)\). This is the radial-entropy argument of \cite[\S5]{LiLiuSix2026}. To see the threshold, set \(U_0=|z|^2\) and \(a_0=\operatorname{arctanh}\lambda'\), where \(\lambda'<\lambda\) is fixed with entropy \(I(\lambda')=\lambda'a_0-\log\cosh a_0>\rho\). We take $\lambda^\prime=.8607699$. The entropy bound at this rational is checked by the certificate. For \(0<U_0<1\) choose
+\[
+ (s,t_1)=\frac{\sqrt2\,a_0(x-U_0,y)}{\sqrt{U_0(1-x)(1-U_0)}}.
+\]
+Then \(V=a_0^2\), and the linear term is \(a_0\sqrt{2U_0(1-x)/(1-U_0)}\). On the radial bad set this square root is at least \(\lambda\), by the defining inequalities. Indeed violation of the first radial bound implies \((1+R-x)x^2\ge R\) for \(x\le1\). At \(z=1\) use \((s,t_1)=(a_0,0)\). At \(|z|=1\), \(x<1\), use positive multiples of \((x-1,y)\), for which \(V=0\). By compactness, finitely many such tests suffice with rate strictly greater than \(\rho\).
+
+For each directional test, apply the positive transfer operator \(f\mapsto\tfrac12\sum_{2y=x}e^{w(y)}f(y)\) with \(w(y)=s\cos(2\pi y)+t\sin(2\pi y)\). On the 16384 half-open dyadic cells the two inverse branches lie in fixed cells. The exact certificate majorizes the weights on each cell and verifies a positive vector \(v\) with \(Mv\le e^{c-.435954}v\). Iteration and Markov's inequality give \(O(e^{-\rho L})\) for the directional tail. Conjugation gives the sign of \(y\) opposite to that tested. These bounds still hold on intervals meeting the bad set. The derivative bound \(\|z'\|_\infty\ll J/L\) relaxes a directional threshold by \(O(1/L)\) and the radial tests have a fixed interior margin. Consequently the number of cells is \(O(Je^{-\rho L})=O(JN^{-\gamma})\).
+
+
+\end{proof}
+
+\begin{lemma}[Prefix and grids]\label{pref}
+Let $k=\lfloor .156\log_2N\rfloor$, $z_k=k^{-1}\sum_{j\le k,\ j\ge1}e(2^j\alpha)$, and $\sigma=.000005$. For sufficiently large $N$,
+\[
+ \alpha\in E\ \Longrightarrow\ |z_k(\alpha)|>.02.
+\]
+For every integer $q'\ge N^{.158}$, the number of residues $b'$ with $|z_k(b'/q')|>.015$ is $O(q'N^{-\sigma})$.
+\end{lemma}
+\begin{proof}
+On a consecutive block of length $m$, let $v=X+iY$ be the mean of the unit phases. The mean of their squares differs from $v$ by at most $2/m$. Subtract the square of the mean and bound the modulus of the mean of the centered squares by the variance. Thus
+\[
+ |v-v^2|\le 1-|v|^2+2/m,\qquad (3-2X)|v|^2\le1+4/m+4/m^2 .
+\]
+For the suffix $m=L-k$ this implies $X\ge-.5001$ and $(3-2X)|v|^2\le1+10^{-6}$ eventually. If the prefix has modulus at most .02, then $z=\lambda_1v+w$ with $.720\le\lambda_1\le.723$ and $|w|\le.006$. The interval calculation in Section~\ref{comp} puts every such point in $K$.
+
+For a uniform point on the circle, either coordinate of $e(2^j\alpha)$ has conditional exponential moment at parameter $t$ at most $\cosh t\le e^{t^2/2}$ given $2^{j+1}\alpha\bmod1$. All later coordinates are measurable there. Iterating and testing the four signed coordinates at $.01/\sqrt2$ bounds the probability of $|z_k|>.01$ by $4\exp(-k(.01)^2/4)$. Across a cell of length $1/q'$ the variation is $O(2^k/(kq'))=o(1)$. Cells centered on the counted points lie inside this larger event, up to immaterial endpoints. Use $.156(.01)^2/(4\log2)>\sigma$. This counts even the nonunits.
+\end{proof}

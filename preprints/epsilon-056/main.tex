@@ -1,0 +1,58 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\T}{\mathbb T}
+\newcommand{\e}[1]{e\!\left(#1\right)}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\mi}{\mathfrak m}
+\newcommand{\Z}{\mathbb Z}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Six Powers of Two with Total Shift at Most $N^{14/25}$\\in the Linnik--Goldbach Problem}
+\author{ZG Chen\\\small AI-assisted research draft}
+\date{Version 1 \quad$\cdot$\quad For independent review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proof for review that every sufficiently large even integer $N$ is a sum of two primes and six positive powers of two of total size at most $N^{14/25}$. The main estimate bounds the square integral of the prime exponential sum on a minor-arc set defined by the binary exponential sum. An exceptional point must already have a biased prefix. We separate the domain of integration by reduced denominator before applying a positive kernel. In rank two, the primitive normal to a plane of integer incidences has last coordinate equal to the least common multiple of the two reduced denominators. This gives a summable bound within each layer. A short-interval mean square treats smaller denominators. We conclude with a signed reflection inequality and reproducible rational certificates.
+\end{abstract}
+
+\section{Statement and strategy}
+\begin{theorem}\label{thm}
+For every sufficiently large even integer $N$ there are primes $p_1,p_2$ and integers $j_1,\ldots,j_6\ge1$ such that
+\[
+ N=p_1+p_2+\sum_{i=1}^6 2^{j_i},
+ \qquad \sum_{i=1}^6 2^{j_i}\le N^{14/25}.
+\]
+Repetitions are allowed.
+\end{theorem}
+Li and Liu \cite[Theorem 1.1 and (2)--(4)]{LiLiuSix2026} obtained a weighted count with six powers and an exponent cutoff $\lfloor\log_2 N-\sqrt{\log_2 N}\rfloor$. We address the size of the shift. We retain their signed representation functions and the major-arc input of Pintz and Ruzsa \cite{PintzRuzsa2020}. The main issue is that shortening the sum makes the usual exceptional-set estimate too costly if combined only with a global fourth moment. We estimate a bilinear polynomial directly on the exceptional set. We impose no condition that the two primes be close to one another.
+
+Write $\T=\mathbb R/\Z$ with probability measure, $e(x)=\exp(2\pi i x)$, and $\|x\|$ for distance to $\Z$. Throughout, $\log$ denotes the natural logarithm. Put
+\[
+ \eta=14/25,\quad L=\lfloor\log_2(N^\eta/6)\rfloor,\quad J=2^L,\qquad
+ z(\alpha)=L^{-1}\sum_{j=1}^L e(2^j\alpha),\]
+\[
+ S(\alpha)=\sum_{N^{1-\kappa}<p\le N}(\log p)e(p\alpha)
+\]
+with $\kappa>0$ a sufficiently small constant. Write $\M(P)$ for the union of the closed arcs of radii $P/(qN)$ about reduced fractions of denominator $q\le P$ and $\mi(P)$ for its complement. The minor-arc estimates below are uniform for
+\[
+ N^{.44}\le P\le N^{4/9}.
+\]
+The major-arc argument chooses a single admissible $P$ in this range. All terminating decimals denote rationals. Fixed powers of logarithms and fixed-order divisor bounds are allowed in $N^{o(1)}$. No fixed power loss is included.
+
+\section{The binary sum}
+\input{geometry}
+\input{low}
+\input{high}
+\input{reflection}
+\input{computations}
+\paragraph{Disclosure.} ChatGPT and Codex assisted with mathematical arguments, drafting, proof checks, and software. The numerical checks concern finite statements. The analytic argument has not been verified by a proof assistant or independently refereed. This draft makes no claim of endorsement by OpenAI.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

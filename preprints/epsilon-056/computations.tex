@@ -1,0 +1,35 @@
+\section{Reproducible finite inequalities}\label{comp}
+The accompanying source distribution contains standard-library Python programs. We record the verifier design so that the mathematical part of each numerical assertion can be checked separately.
+
+\paragraph{Entropy and directions.}
+In \texttt{audit\_rank.py}, the first 23 terms of
+$\sum_{i\ge1}x^{2i}/(2i(2i-1))$ at $x=.8607699$ exceed $.415$.
+The upper bound $.693147181$ for $\log 2$ follows by summing 12 terms of $2\operatorname{arctanh}(1/3)$ and bounding the geometric tail.
+For the transfer operator, let $m=16384$ and $W_i$ be an upper bound for the exponential weight on cell $i$. One may take the midpoint exponent plus $(|s|+t)3.142/m$ before exponentiating. In row $j$ use columns $i=\lfloor j/2\rfloor$ and $i+m/2$. With $B$ a lower bound for $\exp(c-.435954)$, the verifier checks
+\[
+ W_i v_i+W_{i+m/2}v_{i+m/2}<2Bv_j
+\]
+for every $j$ and a positive integer vector obtained by 100 rescaled iterations. No convergence assertion for the iterations is required. The smallest certified relative gap exceeds .000153. To enclose $\pi$ use Machin's identity with alternating series. For first-quadrant trigonometric functions use degree 33 and error $2^{34}/34!$. For $|x|\le16$ evaluate $\exp(x/32)$ through degree 20 with error $2/(2^{21}21!)$ and square five times. Each remainder fits in one unit of the $10^{19}$ fixed-point scale, and all arithmetic is rounded outwards.
+
+\paragraph{Two interval tests.}
+Bisect $[-.5001,1]$ for the suffix and $[-.5001,.8]$ for the good-set bound, stopping each branch only upon a verified inequality or emptiness. For a suffix interval $[l,h]$, put $V_*=(1+10^{-6})/(3-2h)$, $m_2=\min_{[l,h]}X^2$. Discard $V_*<m_2$. Enclose $x$ between $\min(.720l,.723l)-.006$ and $\max(.720h,.723h)+.006$, and use
+\[
+ |y|\le .723\sqrt{V_*-m_2}+.006,\quad |z|^2\le .723^2V_*+2(.723)(.006)+.006^2 .
+\]
+Check signs before squaring. The first direction gives $x<.8$, stronger than the radial real bound. The suffix test finishes in 17 intervals.
+
+For the second test put $U=|z|^2$ and on $[l,h]$ bound $|y|$ by the minimum of $(c+\rho-.435954-\min(sl,sh))/t$ over the directions. Use this bound, the disc and the radial inequality to enclose $U$ between $\min x^2$ and the minimum of $1,R/(1+R-h),\max x^2+(\max |y|)^2$. Test both endpoints since
+\[
+ (2x^2-U-ax-b)^2+(2x-a)^2(U-x^2)+\tau U^2
+\]
+is convex in $U$. Bound each square separately and replace $U-x^2$ by $U-\min x^2$. The test in \texttt{verify.py} takes 561 leaves at $H_0=.10985$.
+
+\paragraph{Projection and tail.}
+The program \texttt{audit\_reflection.py} generates all odd squarefree divisors of $2^k-1$ for $k\le40$, giving 659 nontrivial moduli. For each $d$, count the residue histogram of each $i$-fold sum by enumerating unordered multisets with multinomial weights, then normalize by $o_d^i$. Multiply the squared norm of the resulting histogram, or of its linear combination with coefficients $v_i$, by $d$. Subtract the already computed exact contributions of all proper divisors including 1, then divide by $\varphi(d)^2$. This computes the diagonals and the signed quadratic form of the finite part $A_*$. For the remaining positive semidefinite tail use
+\[
+ M_v=v^tA_*v+
+ \left(\sum_i |v_i|\sqrt{c_i-(A_*)_{ii}}\right)^2,\qquad c=(.279,.0555,.0136).
+\]
+Round each square root upwards in units of $10^{-9}$. The period computations of $P_0$ use integer convolution and the exact projection seeds above. It suffices to test one target per doubling orbit because each summand is invariant under doubling its argument. Positive lower bounds for the \emph{sum} of the separate minima guarantee the sign needed for the tangent inequality.
+
+The script \texttt{verify.py} supplies the three caps and the four final exact denominators. It recomputes every projection with rational arithmetic and rounds only for display. Only the wide-cutoff, coarse-cap comparison is needed here. No assertion on an infinite zero sum or an infinite singular-series tail is established by these programs.
